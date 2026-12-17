@@ -2,18 +2,18 @@
 
 Assignment 2 for the MSc course **MCDA201: Natural Computing and Neural Networks** (Φυσικοί υπολογισμοί και νευρωνικά δίκτυα).
 
-The project compares a multilayer perceptron (MLP), a linear SVM and an RBF SVM on the same test images, looks at which digits each model confuses, and measures the effect of feature scaling.
+The project compares a multilayer perceptron (MLP), a linear SVM and an RBF SVM on the same test images looks at which digits each model confuses and measures the effect of feature scaling.
 
 ## Dataset
 
-[`sklearn.datasets.load_digits`](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html): 1,797 grayscale 8×8 images of digits 0–9, with 64 intensity features in the range [0, 16]. It ships with scikit-learn, so no separate download is needed.
+[`sklearn.datasets.load_digits`](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html): 1,797 grayscale 8×8 images of digits 0–9 with 64 intensity features in the range [0, 16]. It ships with scikit-learn so no separate download is needed.
 
 ## Method
 
 - Stratified 80/20 train/test split (1,437 / 360 images), `random_state=42`
 - The same stratified 5-fold cross-validation for all models
 - `Pipeline` of `StandardScaler` and classifier, so scaling is fitted only on each fold’s training part
-- `GridSearchCV` optimising macro-F1, then refitting on the full training set
+- `GridSearchCV` optimising macro-F1 then refitting on the full training set
 
 | Model | Search grid |
 |---|---|
@@ -32,12 +32,12 @@ The MLP uses ReLU, Adam and `max_iter=500`.
 | MLP | `(64,)`, `alpha=0.001` | 0.9806 ± 0.0116 | 0.9806 | 0.9803 |
 
 - The RBF SVM ranks first in cross-validation but last on the test set.
-- The differences amount to only a few test images, so a single split does not establish a clear winner.
+- The differences amount to only a few test images so a single split does not establish a clear winner.
 - Digit 8 has the lowest MLP test F1 (0.941).
 
 ### Effect of scaling
 
-Mean macro-F1 difference (scaled minus unscaled) over the five training folds, with the selected hyperparameters held fixed:
+Mean macro-F1 difference (scaled minus unscaled) over the five training folds with the selected hyperparameters held fixed:
 
 | Model | Mean difference | Per fold |
 |---|---|---|
